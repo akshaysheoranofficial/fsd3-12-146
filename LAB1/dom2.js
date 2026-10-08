@@ -1,13 +1,13 @@
-import { EventEmitter } from "events";
+import {EventEmitter} from "events";
 
 const button = new EventEmitter();
 
-button.on("click", () => {
-  console.log("Task 1");
-});
+button.on("hello", () => {
+    console.log("Hello World 1");
+})
 
-button.on("click", () => {
-  console.log("Task 2");
-});
+button.on("hello", () => {
+    console.log("Hello World 2");
+})
 
-button.emit("click");
+button.emit("hello");

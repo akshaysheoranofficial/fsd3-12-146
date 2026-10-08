@@ -1,4 +1,4 @@
-import { readFile, appendFile, writeFile, unlink } from "fs/promises";
+import { writeFile, appendFile, readFile } from "fs/promises";
 
 const readData = async (filename) => {
   try {
@@ -7,32 +7,36 @@ const readData = async (filename) => {
   } catch (e) {
     console.log(e.message);
     console.log("File not found");
-  } finally {
-    console.log("Read data finished");
+  }
+  finally {
+    console.log("Read data finished")
   }
 };
 
 const writeData = async (filename, content) => {
-  try {
-    await writeFile(filename, content);
-  } catch (error) {
-    console.log(error.message);
-  }
-};
+    try {
+        await writeFile(filename, content);
+    } catch (e) {
+        console.log(e.message);
+    }
+}
+
 const appendData = async (filename, content) => {
   try {
     await appendFile(filename, content);
-  } catch (error) {
-    console.log(error.message);
-  }
-};
-const deleteFile = async (filename) => {
-  try {
-    await unlink(filename);
-  } catch (error) {
-    console.log("File not found");
+  } catch (e) {
+    console.log(e.message);
   }
 };
 
-const data = await readData("file1.js");
+const deleteData = async (filename) => {
+  try {
+    await unlink(filename);
+  } catch (e) {
+    console.log(e.message);
+  }
+};
+// If a function uses await keyword then the function must be asynchronous.
+
+const data = await readData("file4.js");
 console.log(data);

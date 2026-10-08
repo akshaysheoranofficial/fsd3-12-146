@@ -1,31 +1,33 @@
 import { EventEmitter } from "node:events";
 
 const login = (name) => {
-  console.log(`${name} logged in`);
+  console.log(`${name} has logged in.`);
 };
 
 const start = () => {
-  console.log("System starts");
+  console.log("Starting the application...");
 };
+
 const working = (name) => {
-  console.log(`${name} add items to cart`);
+  console.log(`${name}, add items to cart`);
 };
+
 const checkout = (name) => {
-  console.log(`${name} logged out`);
+  console.log(`${name}, proceed to checkout`);
 };
 
 const task = new EventEmitter();
-task.once("greet", start);
-task.on("greet", login);
-task.on("greet", working);
-task.on("greet", checkout);
+task.once("greeting", start);
+task.on("greeting", login);
+task.on("greeting", working);
+task.on("greeting", checkout);
 
-task.once("exit", () => {
-  console.log("System shutting down");
+task.once("exit", (name) => {
+  console.log(`${name} is shutting down the system...`);
 });
 
-task.emit("greet", "Mayank Bansal");
-task.emit("greet", "Mudit Lohani");
-task.off("greet", working);
-task.emit("greet", "Manya Goyal");
+task.emit("greeting", "Mayank");
+task.emit("greeting", "Ajyendra");
+task.off("greeting", working);
+task.emit("greeting", "Rohit");
 task.emit("exit", "Manager");

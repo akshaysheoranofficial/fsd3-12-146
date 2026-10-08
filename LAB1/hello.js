@@ -1,17 +1,30 @@
-console.log("Dhaneshwar Kumar");
+console.log("Ajyendra Singh Jadon")
 
-// write a function to take two number and return
-// their sum
-
+//write a function to take two numbers as input and return their sum
 function sum(a, b) {
-  return a + b;
+    return a + b;
 }
+//or
+const add = (a,b) => {
+    return a + b;
+}
+//or
+const add2= (a,b) => a + b;
 
-const add = (a, b) => {
-  return a + b;
-};
-const add2 = (a, b) => a + b;
+console.log(sum(5, 10));
+console.log(add(3, 7));
+console.log(add2(2, 4));
 
-console.log(sum(20, 10));
-console.log(add(20, 10));
-console.log(add2(20, 10));
+
+
+
+//react frontend
+// VEW.js
+// FLASK
+// Angular
+// css 
+// (BOOTSTRAP)
+// Tailwind
+
+//Backend
+//Node.js, Springboot, Fast API, Django, PHP

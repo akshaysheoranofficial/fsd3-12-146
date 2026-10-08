@@ -1,43 +1,35 @@
 # Express
-
-Fast, unopinionated, minimalist web framework for Node.js
+Fast, unopinionated, minimalist and framework for Node.js
 
 ## Steps
-
-1. create project folder(lab5)
-2. create two folder (frontend,backend) in root(lab5)
-3. open terminal and reach to backend by
-
-   ```
-   cd ..
-   cd lab5
-   cd backend
-   ```
-
-4. type `npm init -y`
-5. install nodemon `npm i nodemon -d`
-6. install express `npm i express`
-7. update backend/package.json
-   - change type `type:"module"`
-   - change script
-     ```
-     script:{
-         "start": "node app.js",
-         "dev":"nodemon prg1.js"
-     }
-     ```
-8. add `lab5/backend/node_modules` to .gitignore
-9. create `prg1.js` in backend
-10. write the script below to start express server
-
+1. Create project folder (lab5)
+2. Create 2 folders {frontend, backend} in root (lab5)
+3. Open terminal and reach to backend.
+4. Type "npm init -y"
+5. Install nodemon "npm i nodemon -D"
+6. Install express "npm i express"
+7. Update backend/package.json
+    - Change type 'type: "module"'
+    - Change script 
+        ```
+        script: {
+            "start": "node app.js",
+            "dev": "nodemon prg1.js"
+        }
+        ```
+8. Add "lab5/backend/node_modules" to git.ignore
+9. Create "prg1.js" in backend.
+10. Write the script below to start express server
     ```
-    import express from "express";
+    import express from 'express';
     const app = express();
+    const PORT = 3000;
 
-    app.get("/", (req, res) => {
-    res.send("Hello Express");
-    });
+    app.get("/", (req,res) => {
+        res.send("Hello from prg1");
+    })
 
-    // this line must be last line 👇
-    app.listen(4444, () => console.log("prg1 is running at 4444"));
+    app.listen(PORT, () => console.log(`prg1 is running on port ${PORT}`));
     ```
+11. In express we can add any static html pages with the help of express.static link
+12. express supports middleware, when we have to execute some functions before server execution then we use middleware. App.use always appply insert any middleware.

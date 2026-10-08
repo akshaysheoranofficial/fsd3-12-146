@@ -1,54 +1,83 @@
 import http from "http";
-import {
-  addUser,
-  getAllUsers,
-  getUserById,
-  udpateUser,
-  deleteUser,
-} from "./users.js";
+import { addUser, getAllUsers, getUserById, updateUser, deleteUser } from "./users.js";
 
 const server = http.createServer((req, res) => {
-  if (req.url === "/api/users" && req.method === "GET") {
-    res.end(JSON.stringify(getAllUsers()));
-  } else if (req.url === "/api/users" && req.method === "POST") {
+  if (req.url === "/" && req.method === "GET") {
+    res.writeHead(200, { "Content-Type": "text/html" });
+    res.end(`
+            <html>
+                <head>
+                    <title>My Node Server</title>
+                </head>
+                <body>
+                    <h1>Hello from Node.js!</h1>
+                    <p>My server is working successfully.</p>
+                    <p>This page is being served from port 2000.</p>
+                </body>
+            </html>
+        `);
+  } else if (req.url === "/api/users" && req.method === "GET") {
+    const users = getAllUsers();
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(users));
+  } 
+  
+  else if (req.url === "/api/users/" && req.method === "GET") {
+    const userId = Number(req.url.split("/").pop());
+    const user = getUserById(userId);
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(user));
+  } 
+  
+  else if (req.url === "/api/users" && req.method === "POST") {
     let body = "";
+
     req.on("data", (chunk) => {
       body += chunk;
     });
+
     req.on("end", () => {
       const user = JSON.parse(body);
       const userCreated = addUser(user);
-      res.end(JSON.stringify({ msg: "user added", userCreated }));
+
+      res.writeHead(201, { "Content-Type": "application/json" });
+      res.end(
+        JSON.stringify({
+          msg: "user added",
+          userCreated,
+        }),
+      );
     });
-  } else if (req.url.startsWith("/api/users/") && req.method === "GET") {
-    const userId = Number(req.url.split("/").pop());
-    const userFound = getUserById(userId);
-    if (!userFound) {
-      res.end(JSON.stringify({ msg: "User not found" }));
-    } else res.end(JSON.stringify(userFound));
-  } else if (req.url.startsWith("/api/users/") && req.method === "PUT") {
-    const userId = Number(req.url.split("/").pop());
-    let body = "";
-    req.on("data", (chunk) => {
-      body += chunk;
-    });
-    req.on("end", () => {
-      const user = JSON.parse(body);
-      const userUpdated = udpateUser(userId, user);
-      if (!userUpdated) {
-        res.end(JSON.stringify({ msg: "User not found" }));
-      } else res.end(JSON.stringify(userUpdated));
-    });
-  } else if (req.url.startsWith("/api/users/") && req.method === "DELETE") {
-    const userId = Number(req.url.split("/").pop());
-    const isDeleted = deleteUser(userId);
-    if (!isDeleted) {
-      res.end(JSON.stringify({ msg: "User not found" }));
-    } else res.end(JSON.stringify({ msg: "user deleted" }));
-  } else {
-    res.statusCode = 404;
-    res.end();
+  } 
+  
+  else if (req.url.startsWith("/api/users/") && req.method === "PUT") {
+    res.end(
+      JSON.stringify({
+        msg: "update user",
+      }),
+    );
+  } 
+  
+  else if (req.url.startsWith("/api/users/") && req.method === "DELETE") {
+    res.end(
+      JSON.stringify({
+        msg: "remove user",
+      }),
+    );
+  } 
+  
+  else {
+    res.writeHead(404, { "Content-Type": "application/json" });
+    res.end(
+      JSON.stringify({
+        msg: "Route not found",
+      }),
+    );
   }
 });
 
-server.listen(3000, () => console.log("prg7 is running"));
+server.listen(2000, () => {
+  console.log("Server is running on port 2000");
+});

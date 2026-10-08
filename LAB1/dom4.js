@@ -1,11 +1,11 @@
-import { EventEmitter } from "events";
+import {EventEmitter} from "events";
 
 const form = new EventEmitter();
 
 form.on("submit", (uname, password) => {
-  console.log("form submitted");
-  console.log(`user name: ${uname}`);
-  console.log(`user password: ${password}`);
+    console.log("Form Submitted");
+    console.log(`username: ${uname}`);
+    console.log(`password: ${password}`);
 });
 
-form.emit("submit", "abc@abc.com", "11223322");
+form.emit("submit", "Ajyendra", "191919 😂😂")

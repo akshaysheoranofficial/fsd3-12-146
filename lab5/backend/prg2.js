@@ -1,23 +1,17 @@
-import express from "express";
-import path from "path";
+import express from 'express';
+import path from 'path';
 import { fileURLToPath } from "node:url";
-
-const app = express();
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
+const app = express();
+
 app.get("/", (req, res) => {
-  res.sendFile(path.join(dirname, "pages", "product.html"));
-});
+    res.sendFile(path.join(dirname, "pages", "product.html"));
+})
 
-app.get("/contact", (req, res) => {
-  res.sendFile(path.join(dirname, "pages", "contact.html"));
-});
-
-//this route must be last 👇
 app.use((req, res) => {
-  res.status(404).send("<h1>Page not found");
-});
-
-app.listen(4444, () => console.log("prg2 is running at 4444"));
+    res.status(404).sendFile("<h1>Page Not Found</h1>");
+})
+app.listen(4000, () => console.log("Server is running on port 4000"));

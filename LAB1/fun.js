@@ -1,13 +1,7 @@
-// waf to take any digit (0-9) and
-// return its in word
-// 0 - One
-//5 - Five
+// wap to take any digit (0-9) and return it in words.
 
-const toWords = (digit)=>{
-    const words = ["Zero","One","Two","Three","Four"
-        ,"Five","Six","Seven","Eight","Nine"];
+function digitToWord(digit) {
+    const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
     return words[digit];
 }
-console.log(toWords(5));
-console.log(toWords(3));
-console.log(toWords(6));
+console.log(digitToWord(5)); 
