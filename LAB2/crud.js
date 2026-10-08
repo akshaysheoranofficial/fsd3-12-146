@@ -2,7 +2,11 @@ import readline from "readline/promises";
 import { stdin, stdout } from "process";
 import { readFile, writeFile } from "fs/promises";
 
+<<<<<<< HEAD
 const FILE = "./lab2/product.json";
+=======
+const FILE = "product.json";
+>>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
 
 const getCart = async () => {
   const data = await readFile(FILE, "utf-8");
@@ -29,6 +33,7 @@ const showCart = async () => {
   const data = await getCart();
   console.table(data);
   let total = 0;
+<<<<<<< HEAD
   for ( let i = 0; i < data[i].length; i++) {
     total = total + data[i].qty * data[i].price;
   } 
@@ -37,6 +42,35 @@ const showCart = async () => {
 
 const removeFromCart = async (id) => {
   const data = await getCart();
+=======
+  //
+  total = data.reduce((t, item) => t + item.qty * item.price, 0);
+  console.log("You have to pay: Rs.", total);
+};
+
+const removeFromCart = async (pid) => {
+  const data = await getCart();
+  const count = data.length;
+  const newData = data.filter((item) => item.id !== pid);
+  const newCount = newData.length;
+  if (count == newCount) {
+    console.log(`Product with id ${pid} not found`);
+  } else {
+    await saveCart(newData);
+    console.log(`product with id ${pid} deleted successfully`);
+  }
+};
+const updateCart = async (pid, value) => {
+  const data = await getCart();
+  const isFound = data.find((item) => item.id === pid);
+  if (isFound) {
+    isFound.qty += value;
+    await saveCart(data);
+    console.log("Product quantity updated successfully");
+  } else {
+    console.log("Product id not found");
+  }
+>>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
 };
 
 const main = async () => {
@@ -69,10 +103,20 @@ const main = async () => {
 
         break;
       case 3:
+<<<<<<< HEAD
         console.log("remove product");
         break;
       case 4:
         console.log("Update product quantity");
+=======
+        let pid = await cin.question("Enter product id to remove:");
+        await removeFromCart(Number(pid));
+        break;
+      case 4:
+        let pid2 = await cin.question("Enter product id to update:");
+        let value = await cin.question("+1 increase, -1 decrease:");
+        await updateCart(Number(pid2), Number(value));
+>>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
         break;
       case 5:
         console.log("See you later");

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## File System (FS Moduule)
 - fs module directly commmunicate with system rather than browser the common operations on a file or folder are: 
 1. Read File Write File Append File
@@ -33,3 +34,16 @@ assume we are making a cart related project
 3. user can remove item from cart
 4. user can also update quantity of product
 5. all the items should be stored after termination of project
+=======
+# File System (FS Module)
+
+# CRUD Project
+
+assume we are making a cart related project
+
+1. user can add any product (id,name,price,qty) into cart
+2. user can see all the items of cart
+3. user can remove item from cart
+4. user can also update quantity of product
+5. all the items should be stored after temination of project
+>>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1

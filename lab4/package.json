@@ -4,8 +4,13 @@
   "description": "",
   "main": "prg7.js",
   "scripts": {
+<<<<<<< HEAD
     "start" : "node app.js",
     "dev" : "nodemon prg7.js"
+=======
+    "start": "node app.js",
+    "dev": "nodemon prg7.js"
+>>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
   },
   "keywords": [],
   "author": "",
@@ -14,4 +19,8 @@
   "devDependencies": {
     "nodemon": "^3.1.14"
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
