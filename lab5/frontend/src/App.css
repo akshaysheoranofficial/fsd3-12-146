@@ -5,11 +5,17 @@
   color: var(--accent);
   background: var(--accent-bg);
   border: 2px solid transparent;
-  transition: border-color 0.3s;
+  transition:
+    border-color 0.3s,
+    transform 0.15s;
   margin-bottom: 24px;
 
   &:hover {
     border-color: var(--accent-border);
+    transform: translateY(-1px);
+  }
+  &:active {
+    transform: translateY(0);
   }
   &:focus-visible {
     outline: 2px solid var(--accent);
@@ -125,10 +131,20 @@
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    transition: box-shadow 0.3s;
+    transition:
+      box-shadow 0.3s,
+      transform 0.15s;
 
     &:hover {
       box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+    &:active {
+      transform: translateY(0);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
     .button-icon {
       height: 18px;
@@ -150,6 +166,18 @@
       justify-content: center;
       box-sizing: border-box;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counter,
+  #next-steps ul a {
+    transition: none;
+  }
+
+  .counter:hover,
+  #next-steps ul a:hover {
+    transform: none;
   }
 }
 
