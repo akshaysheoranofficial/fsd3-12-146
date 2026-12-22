@@ -18,6 +18,12 @@ export const calculateCartTotal = (cart) => {
   }, 0);
 };
 
+export const createCheckoutSummary = (cart) => {
+  const total = calculateCartTotal(cart);
+  const itemCount = cart.reduce((count, item) => count + item.qty, 0);
+  return { itemCount, total };
+};
+
 export const addCartItem = (cart, product) => {
   if (
     !Array.isArray(cart) ||

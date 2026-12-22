@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import {
   addCartItem,
   calculateCartTotal,
+  createCheckoutSummary,
   removeCartItem,
   updateCartQuantity,
 } from "./cart.js";
@@ -55,6 +56,14 @@ const setCartQuantity = async (id, quantity) => {
   await saveCart(data);
   console.log(`Quantity for product ${id} set to ${quantity}`);
   return true;
+};
+
+const checkout = async () => {
+  const data = await getCart();
+  const summary = createCheckoutSummary(data);
+  console.log(`Items in cart: ${summary.itemCount}`);
+  console.log(`Order total: Rs. ${summary.total}`);
+  console.log("Your cart remains saved.");
 };
 
 const main = async () => {
@@ -108,6 +117,7 @@ const main = async () => {
         await setCartQuantity(updateId, quantity);
         break;
       case 5:
+        await checkout();
         console.log("See you later");
         break;
       default:

@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   addCartItem,
   calculateCartTotal,
+  createCheckoutSummary,
   removeCartItem,
   updateCartQuantity,
 } from "./cart.js";
@@ -19,6 +20,16 @@ test("calculates cart total from each item's price and quantity", () => {
 
 test("an empty cart has a zero total", () => {
   assert.equal(calculateCartTotal([]), 0);
+});
+
+test("checkout summary counts units and calculates the order total", () => {
+  assert.deepEqual(
+    createCheckoutSummary([
+      { price: 250, qty: 2 },
+      { price: 100, qty: 3 },
+    ]),
+    { itemCount: 5, total: 800 },
+  );
 });
 
 test("adds products and increments quantity for an existing product ID", () => {
