@@ -34,4 +34,4 @@
 
 The server listens on port `2000` by default. Set the `PORT` environment variable
 to use a different port. Invalid request bodies return `400`; unknown users
-return `404`.
+return `404`. Requests that do not use a JSON content type return `415`.

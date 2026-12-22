@@ -24,6 +24,17 @@ test("user API validates input and supports a CRUD lifecycle", async () => {
   assert.equal(listResponse.status, 200);
   assert.equal((await listResponse.json()).length, 2);
 
+  const unsupportedMediaTypeResponse = await fetch(`${baseUrl}/api/users`, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({
+      name: "Test User",
+      mob: "5550100",
+      email: "test@example.com",
+    }),
+  });
+  assert.equal(unsupportedMediaTypeResponse.status, 415);
+
   const invalidJsonResponse = await fetch(`${baseUrl}/api/users`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

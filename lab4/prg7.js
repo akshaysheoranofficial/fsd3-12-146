@@ -24,6 +24,17 @@ const sendJson = (res, status, data) => {
 };
 
 const readJsonBody = async (req) => {
+  const contentType = req.headers["content-type"]
+    ?.split(";", 1)[0]
+    .trim()
+    .toLowerCase();
+  if (
+    contentType !== "application/json" &&
+    !(contentType?.startsWith("application/") && contentType.endsWith("+json"))
+  ) {
+    throw new ApiError(415, "Content-Type must be application/json.");
+  }
+
   const chunks = [];
   let size = 0;
 
