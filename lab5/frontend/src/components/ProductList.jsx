@@ -6,6 +6,8 @@ const PRODUCTS_URL = "https://dummyjson.com/products";
 const ProductList = () => {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [sortOrder, setSortOrder] = useState("featured");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
@@ -51,18 +53,45 @@ const ProductList = () => {
     return () => controller.abort();
   }, [retryCount]);
 
+  const categories = useMemo(
+    () =>
+      [...new Set(products.map((product) => product.category).filter(Boolean))].sort(
+        (first, second) => first.localeCompare(second),
+      ),
+    [products],
+  );
+
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
-    if (!query) {
-      return products;
+    const matches = products.filter((product) => {
+      const matchesQuery =
+        !query ||
+        [product.title, product.brand, product.category].some(
+          (value) =>
+            typeof value === "string" && value.toLowerCase().includes(query),
+        );
+      return matchesQuery && (!category || product.category === category);
+    });
+
+    if (sortOrder === "title") {
+      return matches.sort((first, second) =>
+        first.title.localeCompare(second.title),
+      );
     }
 
-    return products.filter((product) =>
-      [product.title, product.brand, product.category].some(
-        (value) => typeof value === "string" && value.toLowerCase().includes(query),
-      ),
-    );
-  }, [products, search]);
+    if (sortOrder === "price-ascending" || sortOrder === "price-descending") {
+      const direction = sortOrder === "price-ascending" ? 1 : -1;
+      return matches.sort(
+        (first, second) => direction * (first.price - second.price),
+      );
+    }
+
+    if (sortOrder === "rating") {
+      return matches.sort((first, second) => second.rating - first.rating);
+    }
+
+    return matches;
+  }, [products, search, category, sortOrder]);
 
   return (
     <section className="catalog" aria-labelledby="catalog-title">
@@ -82,6 +111,36 @@ const ProductList = () => {
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search by name, brand, or category"
           />
+        </label>
+      </div>
+
+      <div className="catalog__controls">
+        <label>
+          <span>Category</span>
+          <select
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
+          >
+            <option value="">All categories</option>
+            {categories.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>Sort by</span>
+          <select
+            value={sortOrder}
+            onChange={(event) => setSortOrder(event.target.value)}
+          >
+            <option value="featured">Featured</option>
+            <option value="title">Name</option>
+            <option value="price-ascending">Price: low to high</option>
+            <option value="price-descending">Price: high to low</option>
+            <option value="rating">Top rated</option>
+          </select>
         </label>
       </div>
 
