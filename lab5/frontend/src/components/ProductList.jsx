@@ -156,11 +156,24 @@ const ProductList = () => {
           </button>
         </div>
       ) : filteredProducts.length === 0 ? (
-        <p className="catalog__message" role="status">
-          {products.length === 0
-            ? "No products are available right now."
-            : "No products match your search."}
-        </p>
+        <div className="catalog__message catalog__message--empty" role="status">
+          <p>
+            {products.length === 0
+              ? "No products are available right now."
+              : "No products match these filters."}
+          </p>
+          {products.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setCategory("");
+              }}
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
       ) : (
         <>
           <p className="catalog__count" role="status" aria-live="polite">

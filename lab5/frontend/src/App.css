@@ -350,6 +350,17 @@
   color: #b42318;
 }
 
+.catalog__message--empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.catalog__message--empty p {
+  margin: 0;
+}
+
 .catalog__message button {
   flex: 0 0 auto;
   padding: 10px 16px;
@@ -470,7 +481,8 @@
     flex-direction: column;
   }
 
-  .catalog__message--error {
+  .catalog__message--error,
+  .catalog__message--empty {
     align-items: start;
     flex-direction: column;
   }
