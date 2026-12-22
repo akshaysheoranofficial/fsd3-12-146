@@ -1,42 +1,26 @@
-import { writeFile, appendFile, readFile } from "fs/promises";
+import { appendFile, readFile, unlink, writeFile } from "node:fs/promises";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const readData = async (filename) => {
-  try {
-    const content = await readFile(filename, "utf-8");
-    return content;
-  } catch (e) {
-    console.log(e.message);
-    console.log("File not found");
-  }
-  finally {
-    console.log("Read data finished")
-  }
+export const readData = (filename) => readFile(filename, "utf8");
+
+export const writeData = (filename, content) => writeFile(filename, content);
+
+export const appendData = (filename, content) => appendFile(filename, content);
+
+export const deleteData = (filename) => unlink(filename);
+
+const main = async () => {
+  const filename = resolve(dirname(fileURLToPath(import.meta.url)), "file4.js");
+  console.log(await readData(filename));
 };
 
-const writeData = async (filename, content) => {
-    try {
-        await writeFile(filename, content);
-    } catch (e) {
-        console.log(e.message);
-    }
+if (
+  process.argv[1] &&
+  pathToFileURL(resolve(process.argv[1])).href === import.meta.url
+) {
+  main().catch((error) => {
+    console.error("File operation failed:", error.message);
+    process.exitCode = 1;
+  });
 }
-
-const appendData = async (filename, content) => {
-  try {
-    await appendFile(filename, content);
-  } catch (e) {
-    console.log(e.message);
-  }
-};
-
-const deleteData = async (filename) => {
-  try {
-    await unlink(filename);
-  } catch (e) {
-    console.log(e.message);
-  }
-};
-// If a function uses await keyword then the function must be asynchronous.
-
-const data = await readData("file4.js");
-console.log(data);
