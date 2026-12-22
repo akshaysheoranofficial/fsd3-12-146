@@ -2,23 +2,15 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-<<<<<<< HEAD
   "main": "index.js",
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon prg3.js"
-=======
-  "main": "prg1.js",
-  "scripts": {
-    "start": "node prg1.js",
-    "dev": "nodemon"
->>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
-<<<<<<< HEAD
   "devDependencies": {
     "nodemon": "^3.1.14"
   },
@@ -26,12 +18,3 @@
     "express": "^5.2.1"
   }
 }
-=======
-  "dependencies": {
-    "express": "^5.2.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
-  }
-}
->>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
