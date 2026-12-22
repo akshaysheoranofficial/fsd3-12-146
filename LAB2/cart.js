@@ -17,3 +17,13 @@ export const calculateCartTotal = (cart) => {
     return total + item.price * item.qty;
   }, 0);
 };
+
+export const removeCartItem = (cart, id) => {
+  const index = cart.findIndex((item) => item.id === id);
+  if (index === -1) {
+    return false;
+  }
+
+  cart.splice(index, 1);
+  return true;
+};

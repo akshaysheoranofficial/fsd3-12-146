@@ -2,7 +2,7 @@ import readline from "readline/promises";
 import { stdin, stdout } from "process";
 import { readFile, writeFile } from "fs/promises";
 import { fileURLToPath } from "node:url";
-import { calculateCartTotal } from "./cart.js";
+import { calculateCartTotal, removeCartItem } from "./cart.js";
 
 const FILE = fileURLToPath(new URL("./product.json", import.meta.url));
 
@@ -35,6 +35,14 @@ const showCart = async () => {
 
 const removeFromCart = async (id) => {
   const data = await getCart();
+  if (!removeCartItem(data, id)) {
+    console.log(`No product found with id ${id}`);
+    return false;
+  }
+
+  await saveCart(data);
+  console.log(`Product ${id} removed from cart`);
+  return true;
 };
 
 const main = async () => {
@@ -67,7 +75,8 @@ const main = async () => {
 
         break;
       case 3:
-        console.log("remove product");
+        const removeId = Number(await cin.question("Enter product id to remove:"));
+        await removeFromCart(removeId);
         break;
       case 4:
         console.log("Update product quantity");
