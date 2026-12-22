@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 //  we use in memory database
 let users = [
     {
@@ -52,15 +51,3 @@ export const deleteUser = (pid) => {
     }
     users.splice(index, 1);
 }
-
-=======
-// we use in memory database
-let users = [
-    {id:1,name:'Amit Sharma',mob:'98345xxxxx',email:'amit.example@exam.com'},
-    {id:2,name:'Monika Verma',mob:'92345xxxxx',email:'moni.example@exam.com'},
-]
-
-let nextId = 3;
-
-export const getUsers = () => users;
->>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
