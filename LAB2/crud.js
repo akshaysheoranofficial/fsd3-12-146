@@ -2,7 +2,11 @@ import readline from "readline/promises";
 import { stdin, stdout } from "process";
 import { readFile, writeFile } from "fs/promises";
 import { fileURLToPath } from "node:url";
-import { calculateCartTotal, removeCartItem } from "./cart.js";
+import {
+  calculateCartTotal,
+  removeCartItem,
+  updateCartQuantity,
+} from "./cart.js";
 
 const FILE = fileURLToPath(new URL("./product.json", import.meta.url));
 
@@ -45,6 +49,18 @@ const removeFromCart = async (id) => {
   return true;
 };
 
+const setCartQuantity = async (id, quantity) => {
+  const data = await getCart();
+  if (!updateCartQuantity(data, id, quantity)) {
+    console.log(`No product found with id ${id}`);
+    return false;
+  }
+
+  await saveCart(data);
+  console.log(`Quantity for product ${id} set to ${quantity}`);
+  return true;
+};
+
 const main = async () => {
   let choice;
   const cin = readline.createInterface({ input: stdin, output: stdout });
@@ -79,7 +95,17 @@ const main = async () => {
         await removeFromCart(removeId);
         break;
       case 4:
-        console.log("Update product quantity");
+        const updateId = Number(await cin.question("Enter product id:"));
+        const quantity = Number(await cin.question("Enter new quantity:"));
+        if (!Number.isSafeInteger(updateId) || updateId < 1) {
+          console.log("Product id must be a positive integer.");
+          break;
+        }
+        if (!Number.isSafeInteger(quantity) || quantity < 1) {
+          console.log("Quantity must be a positive integer.");
+          break;
+        }
+        await setCartQuantity(updateId, quantity);
         break;
       case 5:
         console.log("See you later");

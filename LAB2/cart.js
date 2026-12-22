@@ -27,3 +27,17 @@ export const removeCartItem = (cart, id) => {
   cart.splice(index, 1);
   return true;
 };
+
+export const updateCartQuantity = (cart, id, quantity) => {
+  if (!Number.isSafeInteger(quantity) || quantity < 1) {
+    throw new TypeError("Quantity must be a positive integer.");
+  }
+
+  const item = cart.find((cartItem) => cartItem.id === id);
+  if (!item) {
+    return false;
+  }
+
+  item.qty = quantity;
+  return true;
+};
