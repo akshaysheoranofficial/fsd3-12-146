@@ -1,24 +1,45 @@
-const Product = ({ title, thumbnail, price, rating, description }) => {
+const formatPrice = (price) => {
+  if (!Number.isFinite(price)) {
+    return "Price unavailable";
+  }
+
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(price);
+};
+
+const Product = ({ title, thumbnail, price, rating, description, brand, category }) => {
+  const productTitle = title || "Untitled product";
+
   return (
-    <div className="max-w-sm rounded-xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
-      <img
-        src={thumbnail}
-        alt={title}
-        className="mb-4 h-44 w-full rounded-lg bg-gray-100 object-cover dark:bg-gray-700"
-      />
-      <div className="mb-1 flex items-start justify-between gap-2">
-        <h2 className="line-clamp-1 text-lg font-semibold text-gray-900 dark:text-white">
-          {title}
-        </h2>
-        <span className="shrink-0 rounded-md bg-purple-100 px-2 py-0.5 text-sm font-semibold text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">
-          ${price}
-        </span>
+    <article className="product-card">
+      <div className="product-card__image">
+        {thumbnail ? (
+          <img src={thumbnail} alt={productTitle} loading="lazy" />
+        ) : (
+          <span>Image unavailable</span>
+        )}
       </div>
-      <p className="mb-2 text-sm font-medium text-amber-500">★ {rating}</p>
-      <p className="line-clamp-2 text-sm text-gray-600 dark:text-gray-300">
-        {description}
-      </p>
-    </div>
+      <div className="product-card__content">
+        <div className="product-card__meta">
+          {category && <span>{category}</span>}
+          {brand && <span>{brand}</span>}
+        </div>
+        <div className="product-card__title-row">
+          <h2>{productTitle}</h2>
+          <p className="product-card__price">{formatPrice(price)}</p>
+        </div>
+        {Number.isFinite(rating) && (
+          <p className="product-card__rating" aria-label={`Rated ${rating.toFixed(1)} out of 5`}>
+            <span aria-hidden="true">★</span> {rating.toFixed(1)} / 5
+          </p>
+        )}
+        <p className="product-card__description">
+          {description || "No description is available for this product."}
+        </p>
+      </div>
+    </article>
   );
 };
 
