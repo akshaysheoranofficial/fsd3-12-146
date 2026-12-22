@@ -16,38 +16,41 @@ let users = [
 let nextId = 3;
 
 export const getAllUsers = () => {
-    return users;
+    return users.map((user) => ({ ...user }));
 }
 
 export const getUserById = (pid) => {
     const found = users.find((user) => user.id === pid);
-    return found;
+    return found ? { ...found } : undefined;
 }
 
 
 
-export const getUsers = () => users;
+export const getUsers = () => getAllUsers();
 
 export const addUser = (user) => {
-    user.id = nextId++;
-    users.push(user);
-    return user;
+    const newUser = { ...user, id: nextId++ };
+    users.push(newUser);
+    return { ...newUser };
 }
 
 export const updateUser = (pid, updateData) => {
-    const index = users.findIndex ((user) => user.id === pid);
-    if (index == -1) {
+    const index = users.findIndex((user) => user.id === pid);
+    if (index === -1) {
         return false;
     }
-    updateData.id = pid;
-    users[index] = updateData;
-    return updateData;
+
+    const updatedUser = { ...updateData, id: pid };
+    users[index] = updatedUser;
+    return { ...updatedUser };
 }
 
 export const deleteUser = (pid) => {
     const index = users.findIndex((user) => user.id === pid);
-    if (index == -1) {
+    if (index === -1) {
         return false;
     }
+
     users.splice(index, 1);
+    return true;
 }
