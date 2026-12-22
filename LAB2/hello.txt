@@ -1,7 +1,1 @@
-<<<<<<< HEAD
 JS is easy
-=======
-JS is easy
-FS is much easy than others 😃
-FS is much easy than others 😃
->>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
