@@ -4,16 +4,18 @@
 3. open package.json
 4. update `type: module`
 5. install nodemon `npm i nodemon -D`
-6. update script in package.json
+6. update scripts in `package.json`
 
+```json
+{
+  "start": "node prg7.js",
+  "dev": "nodemon prg7.js",
+  "test": "node --test"
+}
 ```
-script {
-    "start": "node app.js"
-    "dev": "nodemon prg7.js"
-} 
-```
-7. add node_modules to .gitignore
-8. to run use `npm run dev`
+7. Add `node_modules` to `.gitignore`.
+8. Run `npm run dev` for development or `npm start` to start the server.
+9. Run `npm test` to verify the user API.
 
 ## REST API
 ### Representational State Transfer (REST)
@@ -23,6 +25,11 @@ script {
 - for other type we use third party API Tester like postmna, thunder client, echo api, etc.
 
 ## Request Type: 
-1. GET -> Get all (URL: http://localhost:3000/api/users) and get by ID (URL: http://localhost:3000/api/users/101)
-2. POST-> (URL: http://localhost:3000/api/users) Data is sent by this method.
-3. DELETE -> (URL: http://localhost:3000/api/users) Data is deleted by this method
+1. `GET /api/users` returns all users; `GET /api/users/101` returns one user.
+2. `POST /api/users` creates a user. Send JSON with `name`, `mob`, and `email`.
+3. `PUT /api/users/101` replaces the user's name, mobile number, and email.
+4. `DELETE /api/users/101` deletes that user.
+
+The server listens on port `2000` by default. Set the `PORT` environment variable
+to use a different port. Invalid request bodies return `400`; unknown users
+return `404`.
