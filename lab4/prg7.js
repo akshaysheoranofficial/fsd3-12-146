@@ -69,6 +69,34 @@ const validateUser = (value) => {
   return { name, mob, email };
 };
 
+const validateUserPatch = (value) => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new ApiError(400, "User data must be a JSON object.");
+  }
+
+  const updates = {};
+  for (const field of ["name", "mob", "email"]) {
+    if (!Object.prototype.hasOwnProperty.call(value, field)) {
+      continue;
+    }
+
+    if (typeof value[field] !== "string" || !value[field].trim()) {
+      throw new ApiError(400, `${field} must be a non-empty string.`);
+    }
+    updates[field] = value[field].trim();
+  }
+
+  if (Object.keys(updates).length === 0) {
+    throw new ApiError(400, "At least one user field must be provided.");
+  }
+
+  if (updates.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(updates.email)) {
+    throw new ApiError(400, "Email address is invalid.");
+  }
+
+  return updates;
+};
+
 const parseUserId = (value) => {
   const userId = Number(value);
   if (!Number.isSafeInteger(userId) || userId < 1) {
@@ -121,6 +149,19 @@ const handleRequest = async (req, res) => {
     if (!user) {
       throw new ApiError(404, "User not found.");
     }
+    sendJson(res, 200, { user });
+    return;
+  }
+
+  if (userMatch && req.method === "PATCH") {
+    const userId = parseUserId(userMatch[1]);
+    const updates = validateUserPatch(await readJsonBody(req));
+    const currentUser = getUserById(userId);
+    if (!currentUser) {
+      throw new ApiError(404, "User not found.");
+    }
+
+    const user = updateUser(userId, { ...currentUser, ...updates });
     sendJson(res, 200, { user });
     return;
   }

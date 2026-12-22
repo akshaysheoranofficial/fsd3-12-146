@@ -28,7 +28,9 @@
 1. `GET /api/users` returns all users; `GET /api/users/101` returns one user.
 2. `POST /api/users` creates a user. Send JSON with `name`, `mob`, and `email`.
 3. `PUT /api/users/101` replaces the user's name, mobile number, and email.
-4. `DELETE /api/users/101` deletes that user.
+4. `PATCH /api/users/101` updates only the supplied fields; at least one of
+   `name`, `mob`, or `email` is required.
+5. `DELETE /api/users/101` deletes that user.
 
 The server listens on port `2000` by default. Set the `PORT` environment variable
 to use a different port. Invalid request bodies return `400`; unknown users

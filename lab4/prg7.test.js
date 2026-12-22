@@ -53,7 +53,36 @@ test("user API validates input and supports a CRUD lifecycle", async () => {
 
   const getResponse = await fetch(`${baseUrl}/api/users/${createdUser.id}`);
   assert.equal(getResponse.status, 200);
-  assert.equal((await getResponse.json()).name, "Test User");
+  const originalUser = await getResponse.json();
+  assert.equal(originalUser.name, "Test User");
+
+  const patchResponse = await fetch(`${baseUrl}/api/users/${createdUser.id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "Patched User" }),
+  });
+  assert.equal(patchResponse.status, 200);
+  assert.deepEqual((await patchResponse.json()).user, {
+    ...originalUser,
+    name: "Patched User",
+  });
+
+  const emptyPatchResponse = await fetch(`${baseUrl}/api/users/${createdUser.id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({}),
+  });
+  assert.equal(emptyPatchResponse.status, 400);
+
+  const invalidEmailPatchResponse = await fetch(
+    `${baseUrl}/api/users/${createdUser.id}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "not-an-email" }),
+    },
+  );
+  assert.equal(invalidEmailPatchResponse.status, 400);
 
   const updateResponse = await fetch(`${baseUrl}/api/users/${createdUser.id}`, {
     method: "PUT",
