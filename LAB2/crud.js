@@ -1,8 +1,10 @@
 import readline from "readline/promises";
 import { stdin, stdout } from "process";
 import { readFile, writeFile } from "fs/promises";
+import { fileURLToPath } from "node:url";
+import { calculateCartTotal } from "./cart.js";
 
-const FILE = "./lab2/product.json";
+const FILE = fileURLToPath(new URL("./product.json", import.meta.url));
 
 const getCart = async () => {
   const data = await readFile(FILE, "utf-8");
@@ -28,11 +30,7 @@ const addToCart = async (product) => {
 const showCart = async () => {
   const data = await getCart();
   console.table(data);
-  let total = 0;
-  for ( let i = 0; i < data[i].length; i++) {
-    total = total + data[i].qty * data[i].price;
-  } 
-  console.log("You have to pay: Rs. ", total);
+  console.log("You have to pay: Rs.", calculateCartTotal(data));
 };
 
 const removeFromCart = async (id) => {
