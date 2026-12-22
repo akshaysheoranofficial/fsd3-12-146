@@ -1,5 +1,4 @@
 # EventLoop
-<<<<<<< HEAD
 JS is synchronous and single threaded by default
 
 ## There can ve async behaviour 
@@ -15,20 +14,3 @@ JS is synchronous and single threaded by default
 - priority (nextTick, )
 2. ModuleJS (.mjs) => follows modular approach => import
 - priority (Promise, nextTick, setImmediate/setTimeout)
-=======
-
-JS is synchronous and single threaded bydefault
-
-## There can be async behaviour
-
-- with BrowserAPI - setTimeout, setInterval, setImmediate, nextTick
-- with promises
-- with event handlers
-
-MOdern JS is of two types
-
-1. CommonJS (.cjs) -> supports OOPS -> require
-   - priority (nextTick, Promise, setImmediate/setTimeout)
-2. ModuleJS (.mjs) -> follow modular approach -> import
-   - priority (Promise, nextTick, setImmediate/setTimeout)
->>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
