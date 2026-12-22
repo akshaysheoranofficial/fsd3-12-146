@@ -186,6 +186,18 @@ const handleRequest = async (req, res) => {
     return;
   }
 
+  const allowedMethods =
+    pathname === "/api/users"
+      ? "GET, POST"
+      : userMatch
+        ? "GET, PUT, PATCH, DELETE"
+        : undefined;
+  if (allowedMethods && !allowedMethods.split(", ").includes(req.method)) {
+    res.setHeader("Allow", allowedMethods);
+    sendJson(res, 405, { error: "Method not allowed." });
+    return;
+  }
+
   sendJson(res, 404, { error: "Route not found." });
 };
 

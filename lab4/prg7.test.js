@@ -24,6 +24,12 @@ test("user API validates input and supports a CRUD lifecycle", async () => {
   assert.equal(listResponse.status, 200);
   assert.equal((await listResponse.json()).length, 2);
 
+  const unsupportedMethodResponse = await fetch(`${baseUrl}/api/users`, {
+    method: "DELETE",
+  });
+  assert.equal(unsupportedMethodResponse.status, 405);
+  assert.equal(unsupportedMethodResponse.headers.get("allow"), "GET, POST");
+
   const unsupportedMediaTypeResponse = await fetch(`${baseUrl}/api/users`, {
     method: "POST",
     headers: { "Content-Type": "text/plain" },
