@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  addCartItem,
   calculateCartTotal,
   removeCartItem,
   updateCartQuantity,
@@ -18,6 +19,29 @@ test("calculates cart total from each item's price and quantity", () => {
 
 test("an empty cart has a zero total", () => {
   assert.equal(calculateCartTotal([]), 0);
+});
+
+test("adds products and increments quantity for an existing product ID", () => {
+  const cart = [{ id: 1, name: "First", price: 10, qty: 2 }];
+
+  assert.deepEqual(
+    addCartItem(cart, { id: 1, name: "First", price: 10, qty: 3 }),
+    { id: 1, name: "First", price: 10, qty: 5 },
+  );
+  assert.deepEqual(
+    addCartItem(cart, { id: 2, name: "Second", price: 20, qty: 1 }),
+    { id: 2, name: "Second", price: 20, qty: 1 },
+  );
+  assert.equal(cart.length, 2);
+});
+
+test("rejects invalid products before changing the cart", () => {
+  const cart = [];
+  assert.throws(
+    () => addCartItem(cart, { id: 0, name: "", price: -1, qty: 0 }),
+    TypeError,
+  );
+  assert.deepEqual(cart, []);
 });
 
 test("rejects malformed cart data instead of reporting a false total", () => {

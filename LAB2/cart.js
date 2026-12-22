@@ -18,6 +18,33 @@ export const calculateCartTotal = (cart) => {
   }, 0);
 };
 
+export const addCartItem = (cart, product) => {
+  if (
+    !Array.isArray(cart) ||
+    !product ||
+    !Number.isSafeInteger(product.id) ||
+    product.id < 1 ||
+    typeof product.name !== "string" ||
+    !product.name.trim() ||
+    !Number.isFinite(product.price) ||
+    product.price < 0 ||
+    !Number.isSafeInteger(product.qty) ||
+    product.qty < 1
+  ) {
+    throw new TypeError("Product requires a valid ID, name, price, and quantity.");
+  }
+
+  const existing = cart.find((item) => item.id === product.id);
+  if (existing) {
+    existing.qty += product.qty;
+    return { ...existing };
+  }
+
+  const newItem = { ...product, name: product.name.trim() };
+  cart.push(newItem);
+  return { ...newItem };
+};
+
 export const removeCartItem = (cart, id) => {
   const index = cart.findIndex((item) => item.id === id);
   if (index === -1) {

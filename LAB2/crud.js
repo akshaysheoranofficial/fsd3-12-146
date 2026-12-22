@@ -3,6 +3,7 @@ import { stdin, stdout } from "process";
 import { readFile, writeFile } from "fs/promises";
 import { fileURLToPath } from "node:url";
 import {
+  addCartItem,
   calculateCartTotal,
   removeCartItem,
   updateCartQuantity,
@@ -21,14 +22,9 @@ const saveCart = async (myCart) => {
 
 const addToCart = async (product) => {
   const myCart = await getCart();
-  const isFound = myCart.find((item) => item.id === product.id);
-  if (isFound) {
-    isFound.qty += product.qty;
-  } else {
-    myCart.push(product);
-  }
+  const addedProduct = addCartItem(myCart, product);
   await saveCart(myCart);
-  console.log(`product added/updated with id ${product.id} into cart`);
+  console.log(`Product ${addedProduct.id} added to cart`);
 };
 
 const showCart = async () => {
@@ -87,7 +83,11 @@ const main = async () => {
           price: Number(price),
           qty: Number(qty),
         };
-        await addToCart(product);
+        try {
+          await addToCart(product);
+        } catch (error) {
+          console.log(`Could not add product: ${error.message}`);
+        }
 
         break;
       case 3:
