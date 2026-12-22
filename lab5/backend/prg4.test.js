@@ -20,6 +20,12 @@ after(async () => {
   });
 });
 
+test("health endpoint reports readiness", async () => {
+  const response = await fetch(`${baseUrl}/health`);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { status: "ok" });
+});
+
 test("products API lists products and reports invalid or missing IDs", async () => {
   const listResponse = await fetch(`${baseUrl}/api/products`);
   assert.equal(listResponse.status, 200);

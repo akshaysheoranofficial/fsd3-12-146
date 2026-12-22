@@ -11,6 +11,10 @@ const products = [
 export const createApp = () => {
   const app = express();
 
+  app.get("/health", (_req, res) => {
+    res.json({ status: "ok" });
+  });
+
   app.get("/api/products", (_req, res) => {
     res.json(products);
   });
