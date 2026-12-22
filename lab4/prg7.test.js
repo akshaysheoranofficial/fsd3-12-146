@@ -41,6 +41,20 @@ test("user API validates input and supports a CRUD lifecycle", async () => {
   });
   assert.equal(unsupportedMediaTypeResponse.status, 415);
 
+  const oversizedBodyResponse = await fetch(`${baseUrl}/api/users`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: "x".repeat(1024 * 1024),
+      mob: "5550100",
+      email: "test@example.com",
+    }),
+  });
+  assert.equal(oversizedBodyResponse.status, 413);
+  assert.deepEqual(await oversizedBodyResponse.json(), {
+    error: "Request body is too large.",
+  });
+
   const invalidJsonResponse = await fetch(`${baseUrl}/api/users`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
