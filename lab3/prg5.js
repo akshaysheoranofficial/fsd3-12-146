@@ -4,15 +4,9 @@ const server = http.createServer((req, res) => {
   if (req.url == "/") {
     res.write("<h1>Home Page</h1>");
     res.end(`
-<<<<<<< HEAD
         <a href ='/product'>Product Type</a>
         <a href ='/contact'>Contact</a>  
         `);
-=======
-      <a href='/product'>Product Page</a>
-      <a href='/contact'>Contact Us</a>
-      `);
->>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
   } else if (req.url === "/product") {
     res.write(`
             <h1>Iphone XL</h1>
@@ -31,8 +25,4 @@ const server = http.createServer((req, res) => {
   }
 });
 
-<<<<<<< HEAD
 server.listen(3000, () => console.log("prg5 runs in 3000..."));
-=======
-server.listen(3000, () => console.log("prg5 runs in 3000..."));
->>>>>>> 9d7d59f0d251f28eb1204b877413a21009d560e1
