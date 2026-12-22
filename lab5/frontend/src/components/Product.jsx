@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const formatPrice = (price) => {
   if (!Number.isFinite(price)) {
     return "Price unavailable";
@@ -11,12 +13,18 @@ const formatPrice = (price) => {
 
 const Product = ({ title, thumbnail, price, rating, description, brand, category }) => {
   const productTitle = title || "Untitled product";
+  const [hasImageError, setHasImageError] = useState(false);
 
   return (
     <article className="product-card">
       <div className="product-card__image">
-        {thumbnail ? (
-          <img src={thumbnail} alt={productTitle} loading="lazy" />
+        {thumbnail && !hasImageError ? (
+          <img
+            src={thumbnail}
+            alt={productTitle}
+            loading="lazy"
+            onError={() => setHasImageError(true)}
+          />
         ) : (
           <span>Image unavailable</span>
         )}
